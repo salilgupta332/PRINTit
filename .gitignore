@@ -8,6 +8,6 @@ logs/
 npm-debug.log*
 notes.txt
 .claude/
-.terraform/
+infra/terraform/.terraform/
 .claude/
 .archify/
