@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\salil\\Desktop\\PrintIT\\.archify\\architecture-printit-runtime-20261022-035117\\candidate.json",
+    "sha256": "7eebf8072266e5dc1bc975c2a0622ba4620ef38fd1d4ce18257cdd7c53250186",
+    "bytes": 5687
+  },
+  "artifact": {
+    "path": "C:\\Users\\salil\\Desktop\\PrintIT\\.archify\\architecture-printit-runtime-20261022-035117\\printit-runtime.html",
+    "sha256": "1ffd0187a9932253da9926c8327dcccfeeffca69576378975e983018ecb397ed",
+    "bytes": 827112
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\salil\\Desktop\\PrintIT\\.archify\\architecture-printit-runtime-20261022-035117\\printit-runtime.finalize.json",
+    "summaryReceipt": "C:\\Users\\salil\\Desktop\\PrintIT\\.archify\\architecture-printit-runtime-20261022-035117\\printit-runtime.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\salil\\Desktop\\PrintIT\\.archify\\architecture-printit-runtime-20261022-035117\\printit-runtime.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-21T22:22:12.088Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4453,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

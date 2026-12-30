@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PRINTit Runtime Architecture",
+    "locale": "en",
+    "output": ".archify/architecture-printit-runtime-20261022-035117/printit-runtime.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/salilgupta332/PRINTit.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "0d4c969b5edadf1bfc2a8354c9c7c1147a934697"
+    }
+  },
+  "components": [
+    {
+      "id": "customer",
+      "type": "external",
+      "label": "Customer",
+      "sublabel": "Browser user",
+      "pos": [40, 220],
+      "size": [130, 62]
+    },
+    {
+      "id": "customer_ui",
+      "type": "frontend",
+      "label": "Customer web app",
+      "sublabel": "React / Vite SPA",
+      "pos": [240, 220],
+      "size": [150, 62],
+      "sources": [
+        { "path": "frontend/src/api/client.js", "line": 3, "end_line": 14 },
+        { "path": "infra/k8/frontend-deployment.yaml", "line": 1, "end_line": 37 }
+      ]
+    },
+    {
+      "id": "ingress",
+      "type": "cloud",
+      "label": "AWS ALB Ingress",
+      "sublabel": "Host + path routing",
+      "pos": [460, 220],
+      "size": [152, 62],
+      "sources": [
+        { "path": "infra/k8/printit-ingress.yaml", "line": 1, "end_line": 12 },
+        { "path": "infra/k8/printit-ingress.yaml", "line": 17, "end_line": 36 },
+        { "path": "infra/k8/printit-ingress.yaml", "line": 63, "end_line": 80 }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Node / Express API",
+      "sublabel": "REST + Socket.IO :5000",
+      "pos": [690, 220],
+      "size": [164, 62],
+      "sources": [
+        { "path": "backend/src/server.js", "line": 8, "end_line": 21 },
+        { "path": "backend/src/server.js", "line": 23, "end_line": 45 },
+        { "path": "backend/src/app.js", "line": 12, "end_line": 24 }
+      ]
+    },
+    {
+      "id": "mongo",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "Mongoose; PVC-backed pod",
+      "pos": [930, 130],
+      "size": [160, 62],
+      "sources": [
+        { "path": "backend/src/shared/config/db.js", "line": 3, "end_line": 16 },
+        { "path": "infra/k8/mongodb-deployment.yaml", "line": 1, "end_line": 43 },
+        { "path": "infra/k8/pvc.yaml", "line": 1, "end_line": 12 }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "cloud",
+      "label": "Amazon S3",
+      "sublabel": "Uploaded order files",
+      "pos": [930, 330],
+      "size": [160, 62],
+      "sources": [
+        { "path": "backend/src/shared/utils/s3Upload.js", "line": 1, "end_line": 36 },
+        { "path": "backend/src/modules/orders/order.controller.js", "line": 59, "end_line": 78 }
+      ]
+    },
+    {
+      "id": "shop_staff",
+      "type": "external",
+      "label": "Shop staff",
+      "sublabel": "Admin operator",
+      "pos": [40, 450],
+      "size": [130, 62]
+    },
+    {
+      "id": "admin_ui",
+      "type": "frontend",
+      "label": "Admin console",
+      "sublabel": "React SPA",
+      "pos": [240, 450],
+      "size": [150, 62],
+      "sources": [
+        { "path": "admin/src/api/client.js", "line": 52, "end_line": 80 },
+        { "path": "infra/k8/admin-deployment.yaml", "line": 1, "end_line": 40 }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "EKS application namespace: printit",
+      "wraps": ["api", "mongo"],
+      "pad": 22
+    }
+  ],
+  "connections": [
+    { "id": "customer-opens-app", "from": "customer", "to": "customer_ui", "label": "uses", "variant": "emphasis" },
+    { "id": "customer-api-request", "from": "customer_ui", "to": "ingress", "label": " /api (Bearer token)" },
+    { "id": "route-to-api", "from": "ingress", "to": "api", "label": " /api → backend-service:5000", "variant": "emphasis" },
+    { "id": "api-to-mongo", "from": "api", "to": "mongo", "label": "Mongoose / MongoDB", "fromSide": "top", "toSide": "left" },
+    { "id": "api-to-s3", "from": "api", "to": "s3", "label": "upload / signed file URL", "fromSide": "bottom", "toSide": "left" },
+    { "id": "staff-uses-console", "from": "shop_staff", "to": "admin_ui", "label": "operates" },
+    { "id": "admin-api-request", "from": "admin_ui", "to": "ingress", "label": " /api + realtime", "fromSide": "top", "toSide": "bottom" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Primary customer path",
+      "items": [
+        "Customer SPA sends same-origin /api requests; the ingress routes /api to backend-service.",
+        "The orders endpoint authenticates the request, accepts uploaded files, creates an assignment, and stores file keys with the order.",
+        "Order creation can broadcast to nearby shops over Socket.IO when coordinates are supplied."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Trust boundaries",
+      "items": [
+        "Customer and shop staff are external users; the internet-facing ALB is the public entry point.",
+        "The EKS namespace boundary groups the API and MongoDB workloads; MongoDB uses a persistent volume claim.",
+        "Amazon S3 is an external AWS dependency reached by the backend for file storage and short-lived signed download URLs."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Runtime notes",
+      "items": [
+        "The ingress also routes / to the customer frontend and admin.speedybites.in / to the admin frontend.",
+        "The Express app mounts auth, admin, assignment, user-service, and location routes; the assignment route is the illustrated order path.",
+        "Kubernetes manifests declare one replica for each frontend, backend, and MongoDB deployment."
+      ]
+    }
+  ]
+}

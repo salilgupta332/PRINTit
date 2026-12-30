@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3dcb1c00-22d0-484a-9bf4-8a2ec384fd35",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\salil\\Desktop\\PrintIT\\.archify\\architecture-printit-runtime-20261022-035117\\candidate.json",
+  "output": "C:\\Users\\salil\\Desktop\\PrintIT\\.archify\\architecture-printit-runtime-20261022-035117\\printit-runtime.html",
+  "specification": {
+    "sha256": "7eebf8072266e5dc1bc975c2a0622ba4620ef38fd1d4ce18257cdd7c53250186",
+    "bytes": 5687
+  },
+  "artifact": {
+    "sha256": "1ffd0187a9932253da9926c8327dcccfeeffca69576378975e983018ecb397ed",
+    "bytes": 827112
+  }
+}
